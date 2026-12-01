@@ -62,18 +62,20 @@ window.CONSOLIDADO_DATOS = (function(){
     return {registros:f.afiliados + s.registros, deuda:f.deuda + s.deuda};
   }
 
-  /* Deuda por segmento: las 6 carteras de cobranza (HU 3689) y, al final,
-     «Sin segmento». Septiembre es la muestra (octubre tiene sus mismos
-     afiliados); agosto reparte su deuda con el mismo peso y escala los
-     deudores. Una persona puede estar en más de un segmento: los deudores no
-     suman el total. */
+  /* Deuda por segmento: los 6 segmentos de la matriz de la HU 3689 (vigente
+     desde el 30-11) y, al final, «Sin segmento». Septiembre es la muestra
+     (octubre tiene sus mismos afiliados); agosto reparte su deuda con el
+     mismo peso y escala los deudores. Soporte, Virtual y Revisión antigüedad
+     60+ van sin gestor. Una persona puede estar en Soporte y en un segmento
+     con gestor: los deudores no suman el total. 60+ va en $0: el stock
+     parte en mayo 2022 y ningún periodo llega a 60 meses antes de mayo 2027. */
   var SEGMENTOS = [
-    {k:"Cartera Mayor 12 Meses", deudores:5214, deuda:1107363350},
-    {k:"Cartera Menor 13 Meses", deudores:5421, deuda:436022300},
-    {k:"Cartera con deuda menor", deudores:2140, deuda:19846300},
-    {k:"Cartera Soporte", deudores:186, deuda:38874000},
-    {k:"Cartera LM del Período", deudores:1150, deuda:47160000},
-    {k:"Cartera empresa sin deuda mayor a 12 meses", deudores:829, deuda:64100000}
+    {k:"Interna Vigente", deudores:3620, deuda:731884600},
+    {k:"Externa No vigente", deudores:2410, deuda:534314650},
+    {k:"Interna Flujo", deudores:5010, deuda:341286400},
+    {k:"Soporte", deudores:1336, deuda:86034000},
+    {k:"Virtual", deudores:2140, deuda:19846300},
+    {k:"Revisión antigüedad 60+", deudores:0, deuda:0}
   ];
   function segmentos(k){
     var t = totales(k), base = totales("sep");

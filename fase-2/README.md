@@ -1,6 +1,6 @@
 # Deuda de cotizaciones · prototipos HTML · Fase 2
 
-Versión: v2.0 · Fecha: 27-10-2026 · Ajuste: 18-11-2026
+Versión: v2.0 · Fecha: 27-10-2026 · Ajuste: 01-12-2026
 
 Estos prototipos muestran funcionando la sección **Deuda** del Sistema de Recaudación CME con sus tres tipos de deuda: del mes (flujo), histórica (stock) y consolidada (flujo y stock), tal como está en el handoff de Figma.
 
@@ -260,6 +260,13 @@ En la deuda consolidada, alineada con la HU 4605 y el handoff de Figma:
 En la deuda histórica y la deuda consolidada:
 
 - La hora se escribe con «hrs.».
+
+## Ajustes del 01-12-2026
+
+En la deuda consolidada:
+
+- La tarjeta **Deuda por segmento** muestra los seis segmentos de la matriz vigente (HU 3689): Interna Vigente, Externa No vigente, Interna Flujo, Soporte, Virtual y Revisión antigüedad 60+. «Sin segmento» sigue al final.
+- Un segmento sin deuda se muestra en 0 y sin barra.
 
 La versión entregada el 27-10-2026 queda en la marca `v2.0-entrega-ntt`.
 
