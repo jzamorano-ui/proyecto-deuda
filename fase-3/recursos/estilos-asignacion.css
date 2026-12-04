@@ -1,0 +1,195 @@
+/* Asignación de cartera (fase 3). Se carga después de estilos-consolidado.css
+   y solo agrega lo propio de la pestaña. Medidas del Figma (💙 Diseño,
+   «FASE 3 / Asignación de cartera» 2453:603764), a 1440: contenido de 1126. */
+
+.sr-only{position:absolute; width:1px; height:1px; margin:-1px; padding:0; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0}
+/* El contenido hace scroll dentro de .main: todo lo posicionado se mide
+   desde ahí y nunca alarga la página (antes, los textos .sr-only de la
+   tabla dejaban scroll en la ventana completa). */
+.main{position:relative}
+
+/* El panel no lleva caja propia: cada estado trae la suya. */
+.asig-panel{display:block; position:relative}
+/* Smart animate: mientras la caja cambia de alto, lo que sobra se recorta
+   (con margen para la sombra) y lo anterior se desvanece encima. */
+.asig-panel.asig-animando{overflow:clip; overflow-clip-margin:12px}
+.asig-fantasma{position:absolute; top:0; left:0; right:0; z-index:2; pointer-events:none}
+.asig-panel[hidden]{display:none}
+
+/* ── Estados: sin ejecutivos, cargando, cargados y en curso ─────────────
+   Forma del master «Deuda / Estado vacío» 2037:229330: tarjeta blanca con
+   sombra, 56 × 24 de padding y una caja de 714 centrada (48 arriba y abajo,
+   16 entre partes). */
+.asig-estado, .asig-generando{display:flex; justify-content:center; padding:56px 24px; background:var(--blanco); border-radius:8px; box-shadow:var(--sombra)}
+.asig-generando{box-shadow:none; border:1px solid var(--linea)}
+.asig-caja{display:flex; flex-direction:column; align-items:center; gap:16px; width:min(714px, 100%); padding:48px 0; text-align:center}
+.asig-estado[data-curso="1"] .asig-caja{width:100%}
+.asig-caja .arte{display:flex; color:var(--nav)}
+.asig-caja .rueda-grande{width:48px; height:48px; margin:0}
+.asig-textos{display:flex; flex-direction:column; gap:4px}
+.asig-textos h3{margin:0; font-size:18px; line-height:22px; font-weight:700; color:var(--tinta-2)}
+.asig-textos h3:focus{outline:none}
+.asig-textos p{margin:0; font-size:16px; line-height:24px; color:var(--nav)}
+
+/* Condiciones en fila con check, sin fecha, repartidas en la caja. */
+.asig-partes{display:flex; flex-direction:column; gap:16px; width:100%}
+.asig-condiciones{list-style:none; margin:0; padding:16px 24px; display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap}
+.asig-estado[data-curso="1"] .asig-condiciones{justify-content:center; gap:24px}
+.asig-condiciones li{display:flex; align-items:center; gap:8px; font-size:14px; line-height:24px; font-weight:700; color:var(--tinta-2); white-space:nowrap}
+.asig-check{display:inline-flex; color:#33691e}
+.asig-check.asig-reloj{color:#553300}
+
+/* Caja del paso: blanca con borde mientras falta la nómina; verde claro
+   con el archivo cargado. */
+.asig-paso{display:flex; align-items:center; gap:24px; min-height:84px; padding:16px 24px; border:1px solid var(--linea-input); border-radius:8px; background:var(--blanco); text-align:left}
+.asig-paso[data-paso="cargado"]{min-height:82px; border-color:transparent; background:var(--verde-claro)}
+.asig-paso:focus{outline:none}
+.asig-paso-icono{flex:0 0 20px; display:inline-flex; align-self:flex-start; margin-top:0}
+.asig-paso-icono[data-tono="pendiente"]{color:#553300}
+.asig-paso-icono[data-tono="ok"]{color:#33691e}
+.asig-paso-textos{flex:1 1 auto; min-width:0; display:flex; flex-direction:column; gap:4px; margin-left:-16px}
+.asig-paso-titulo{margin:0; font-size:16px; line-height:20px; font-weight:700; color:var(--tinta); overflow-wrap:anywhere}
+.asig-paso-bajada{margin:0; font-size:14px; line-height:24px; color:var(--gris)}
+/* «Cargar ejecutivos»: Secondary con ícono; en carga, el mismo botón con
+   borde y la rueda (sin píldora rellena). */
+.btn.asig-cargar{flex:0 0 196px; width:196px; padding:0 16px}
+.btn.asig-cargar[data-cargando="1"]{background:var(--blanco)}
+.btn-link.asig-eliminar{flex:0 0 auto; height:50px; padding:0 16px}
+
+/* Generar asignación: Primary, abraza el texto; deshabilitado como en el DS. */
+.btn.asig-generar{padding:0 16px; min-width:178px}
+.btn.asig-generar:disabled{background:var(--fondo); color:var(--gris-2); box-shadow:none}
+
+/* ── Resultado: aviso, indicadores y tarjeta, a 24 entre sí ───────────── */
+.asig-resultado{display:flex; flex-direction:column; gap:24px}
+.asig-resultado[hidden]{display:none}
+
+/* Aviso de éxito con ✕ (SmallMessage Éxito Simple). */
+.asig-aviso{display:flex; align-items:center; gap:8px; min-height:40px; padding:7px 11px; border-radius:8px; background:var(--verde-bg); border:1px solid var(--verde-borde)}
+.asig-aviso[hidden]{display:none}
+.asig-aviso:focus{outline:none}
+.asig-aviso .icono{flex:0 0 24px; display:inline-flex; color:var(--verde-icono)}
+.asig-aviso p{flex:1 1 auto; margin:0; padding:4px 0; font-size:12px; line-height:16px; font-weight:700; color:var(--tinta)}
+.asig-aviso-cerrar{flex:0 0 auto; display:inline-flex; align-items:center; justify-content:center; width:24px; height:24px; margin-right:-6px; border-radius:6px; color:var(--tinta)}
+.asig-aviso-cerrar:hover{background:rgba(32,52,66,.08)}
+
+/* Indicadores (E9 v4): solo informan. Tres totales con ícono, dona y una
+   fila por cartera. */
+.asig-ind{background:var(--blanco); border:1px solid var(--linea); border-radius:8px}
+.asig-ind-totales{display:flex; align-items:center; gap:24px; padding:19px 24px 20px; border-bottom:1px solid var(--linea)}
+.asig-ind-total{flex:1 1 0; min-width:0; display:flex; align-items:flex-start; gap:12px}
+.asig-ind-div{flex:0 0 1px; align-self:stretch; background:var(--linea)}
+.asig-ind-icono{flex:0 0 40px; width:40px; height:40px; display:flex; align-items:center; justify-content:center; border-radius:8px; background:var(--verde-claro); color:var(--verde)}
+.asig-ind-txt{min-width:0; display:flex; flex-direction:column; gap:4px}
+.asig-ind-nombre{margin:0; font-size:14px; line-height:24px; color:var(--gris)}
+.asig-ind-valor{margin:0; font-size:18px; line-height:22px; font-weight:700; color:var(--tinta); white-space:nowrap; font-variant-numeric:tabular-nums}
+.asig-ind-carteras{display:flex; align-items:center; gap:40px; padding:24px 48px 23px 24px}
+.asig-dona{flex:0 0 112px; display:block}
+/* Una grilla para las tres filas: las columnas quedan alineadas. El nombre
+   no baja de 231; el % mide 64; monto, deudores y responsables reparten el resto. */
+.asig-filas{flex:1 1 auto; min-width:0; display:grid; grid-template-columns:minmax(231px, 1fr) minmax(max-content, 1fr) 64px minmax(max-content, 1fr) minmax(max-content, 1fr); column-gap:24px}
+.asig-fila{display:contents}
+.asig-fila > span{padding:8px 0; font-size:14px; line-height:24px; color:var(--gris); white-space:nowrap; font-variant-numeric:tabular-nums}
+.asig-fila-div{grid-column:1 / -1; height:1px; background:var(--linea)}
+.asig-c-nombre{display:flex; align-items:center; gap:8px}
+.asig-c-monto, .asig-c-pct, .asig-c-deud, .asig-c-resp{text-align:right}
+.asig-fila > .asig-c-monto{font-size:16px; line-height:24px; font-weight:700; color:var(--tinta)}
+.asig-fila > .asig-c-pct{color:var(--tinta)}
+.asig-fila.apagada > .asig-c-monto, .asig-fila.apagada > .asig-c-pct{color:var(--gris)}
+.asig-punto{flex:0 0 8px; width:8px; height:8px; border-radius:50%}
+.asig-punto.interna{background:#00a499}
+.asig-punto.externa{background:#5143d5}
+.asig-punto.pendiente{background:repeating-linear-gradient(135deg, #bcc2c6 0 1.4px, #e9ebec 1.4px 4px)}
+
+/* ── Tarjeta: título, filtros, chips y tabla ──────────────────────────── */
+.asig-tarjeta{overflow:visible}
+.asig-barra{padding:24px 24px 16px}
+.asig-titulos{display:flex; flex-direction:column; gap:4px; min-width:0}
+.asig-meta{margin:0; font-size:14px; line-height:24px; color:var(--gris-2)}
+#asig-h2:focus{outline:none}
+/* Exportar en la fila de filtros, a la derecha y alineado abajo con los campos. */
+.asig-tarjeta .filtros-fila{padding:0 24px 24px}
+.asig-tarjeta .filtros-aplicados{border-top:1px solid var(--linea)}
+.asig-tarjeta .sin-resultados{border-top:1px solid var(--linea)}
+#btn-exportar-asig{min-width:264px}
+
+/* Tabla por ejecutivo (Figma, 03-12): anchos de 1440 (196, 84, 135, 89 y
+   124 × 5), con los encabezados en una línea («Cartera», «Deudores»). Mide al menos 1124: a 1280 se desplaza en horizontal y
+   «Ejecutivo» queda fija, como las tablas de Afiliados y Pagadores. */
+.asig-scroll{border-top:1px solid var(--linea)}
+#tabla-asignacion{width:100%; min-width:1124px}
+/* Ejecutivo 181 y Cartera 99 a 1440, para que entre el tag «Pendiente»
+   (Javi, 04-12). Los nombres que no entran se cortan con «…». */
+#tabla-asignacion .c-ejecutivo{width:16.10%}
+#tabla-asignacion .c-tipo{width:8.81%}
+#tabla-asignacion .c-monto{width:12.01%}
+#tabla-asignacion .c-deudores{width:7.92%}
+#tabla-asignacion .c-seg{width:11.03%}
+#tabla-asignacion thead th:first-child, #tabla-asignacion tbody td:first-child, #tabla-asignacion tfoot th:first-child{position:sticky; left:0}
+#tabla-asignacion thead th:first-child{z-index:4}
+#tabla-asignacion tbody td:first-child{z-index:2; background:var(--blanco)}
+#tabla-asignacion tfoot th:first-child{z-index:5}
+/* S4 a S8: monto arriba y deudores abajo, en gris (subtexto de la celda). */
+#tabla-asignacion .sub{display:block; font-weight:400; color:var(--gris-2)}
+#tabla-asignacion tfoot td.seg{padding-right:10px}
+#tabla-asignacion thead th{height:72px; padding:12px; white-space:normal; border-bottom:0}
+#tabla-asignacion tbody td{height:72px; padding:12px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+#tabla-asignacion tbody tr:last-child td{border-bottom:0}
+#tabla-asignacion td.cero{color:var(--gris-2)}
+.asig-th-seg{display:inline-flex; align-items:center; gap:8px}
+.asig-ayuda-btn{display:inline-flex; width:16px; height:16px; border-radius:50%; color:var(--gris-3)}
+.asig-ayuda-btn:hover, .asig-ayuda-btn:focus-visible{color:var(--tinta)}
+/* Totales: fila de cabecera fija al pie mientras las filas hacen scroll. */
+#tabla-asignacion tfoot th, #tabla-asignacion tfoot td{position:sticky; bottom:0; z-index:3; height:72px; padding:12px; background:var(--th); box-shadow:inset 0 1px 0 var(--linea); font-size:14px; line-height:24px; font-weight:700; color:var(--tinta-2); text-align:left; white-space:nowrap; font-variant-numeric:tabular-nums}
+#tabla-asignacion thead th:first-child, #tabla-asignacion tbody td:first-child, #tabla-asignacion tfoot th{padding-left:24px}
+/* La barra vertical va entre la cabecera y los totales. */
+.asig-scroll::-webkit-scrollbar-track:vertical{margin-top:72px; margin-bottom:72px}
+.asig-scroll::-webkit-scrollbar:vertical{background:linear-gradient(to bottom, var(--th) 72px, transparent 72px, transparent calc(100% - 72px), var(--th) calc(100% - 72px))}
+#asig-datos .paginador{border-top:0}
+
+/* Ayuda de cada segmento: «Tabla / Tooltip», punta arriba a la derecha,
+   centrada en el ícono. */
+.asig-ayuda{position:fixed; z-index:90; padding:12px 16px; border-radius:6px; background:var(--tinta-2); color:#fff; font-size:14px; line-height:24px; white-space:nowrap; box-shadow:var(--sombra-menu); pointer-events:none}
+.asig-ayuda[hidden]{display:none}
+.asig-ayuda::before{content:""; position:absolute; top:-6px; left:var(--punta, 50%); width:12px; height:12px; background:var(--tinta-2); transform:rotate(45deg); border-radius:2px}
+
+/* ── Responsive (contenido = pantalla − 314) ─────────────────────────── */
+/* Indicadores, filtros y tabla ocupan todo el ancho; los filtros miden 240. */
+/* Ejecutivo y Tipo de cartera miden 240 en todo ancho de escritorio, como el
+   handoff a 1280 (5388:76491); la regla de stock los dejaba en 220 bajo 1440. */
+@media (min-width:821px){
+  #asignacion-card .filtros-rapidos .campo{width:240px}
+}
+
+/* ── Historial de descargas (03-12): seis columnas, como el historial
+   entregado de la consolidada (RC-Handoff 5274:62826), a 1440: Usuario 218
+   (el resto), Fecha 210, Archivo 170, Registros 180 (solo la cifra), Total
+   170 y Acciones 176. ─────────────────────────────────────────────────── */
+#tabla-historial th:nth-child(1){width:auto}
+#tabla-historial th:nth-child(2){width:18.7%}
+#tabla-historial th:nth-child(3){width:15.1%}
+#tabla-historial th:nth-child(4){width:16%}
+#tabla-historial th:nth-child(5){width:15.1%}
+#tabla-historial th:nth-child(6){width:176px}
+
+/* Barra del historial como en el Figma (102): título, 8 y bajada. */
+.historial-barra{display:flex; flex-direction:column; flex-wrap:nowrap; align-items:flex-start; row-gap:8px; padding-bottom:24px}
+
+/* ── Casuísticas (Diseño 2471:637226) ─────────────────────────────────── */
+/* Generación fallida: el aviso de error va sobre el estado, a 24. */
+#asig-cuerpo{display:flex; flex-direction:column; gap:24px}
+#asig-cuerpo[hidden]{display:none}
+/* Campos con errores: columnas del Figma (88, 210, 240 y 196) y el
+   ejecutivo en dos líneas: nombre y Owner ID. */
+.asig-registros .tabla-m table{table-layout:fixed}
+.asig-registros .tabla-m td .val, .asig-registros .tabla-m td .sub{white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+
+/* Confirmar generación: la primera frase en gris y la consecuencia en tinta. */
+#ac-texto{color:#79858e}
+#ac-texto .destaca{color:#203442}
+
+/* Skeleton de la dona al entrar a la pestaña: un círculo del mismo tamaño. */
+.asig-dona-skel{border-radius:50%; margin:0}
+
+/* Tipo de cartera: 240, como los demás filtros. Con la opción «Pendiente»
+   (Javi, 04-12) ya no hace falta el 256. */

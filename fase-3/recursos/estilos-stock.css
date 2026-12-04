@@ -1,0 +1,149 @@
+/* Deuda histórica (stock). Se carga después de estilos.css (fase 1) y
+   estilos-fusion.css, y solo agrega lo que flujo no tiene: la carga del
+   archivo, la antigüedad del pago y los filtros rápidos de la tabla. */
+
+/* ── Dashboard: título a la izquierda y «Cargar archivo» a la derecha ──── */
+.dash-top{display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap}
+.btn-link{gap:8px}
+.btn-link:disabled{color:var(--gris-2); background:none; cursor:not-allowed}
+.icono-subir{display:inline-flex}
+/* Mientras se valida el archivo: sigue terciario (sin relleno), rueda verde, mismo ancho. */
+#btn-recargar{position:relative}
+#btn-recargar[data-cargando="1"]{pointer-events:none}
+#btn-recargar[data-cargando="1"] > :not(.rueda){visibility:hidden}
+#btn-recargar[data-cargando="1"], #btn-recargar[data-cargando="1"]:hover{background:none}
+#btn-recargar .rueda{border-color:rgba(1,115,108,.25); border-top-color:var(--verde)}
+#btn-recargar .rueda{position:absolute; left:50%; top:50%; margin:-11px 0 0 -11px}
+
+/* ── Última carga, bajo la bajada del dashboard: recibe el foco al terminar la carga, sin anillo */
+.dash-titulo p.ultima-carga{font-size:14px; line-height:24px; color:var(--gris)}
+.ultima-carga:focus, .ultima-carga:focus-visible{outline:none}
+/* Formato y peso a la izquierda del botón, alineados abajo. */
+.dash-carga{display:flex; align-items:flex-end; gap:16px; margin-left:auto}
+.formato-carga{margin:0 0 2px; font-size:14px; line-height:24px; color:var(--tinta-2); text-align:right}
+#aviso:focus, #aviso:focus-visible{outline:none; border-radius:8px}
+
+/* ── Fila del periodo: si no cabe, el selector baja en vez de tapar el texto */
+.dash-izq{flex:1 1 auto}
+
+/* ── Bloque del periodo: con la acción de carga y mientras carga, mismo alto */
+.bloque[data-alto="1"]{min-height:404px}
+.bloque:focus{outline:none}
+#bloque-accion{margin-top:12px}
+.bloque p.formato-bloque{font-size:14px; line-height:24px; margin-top:-8px}
+
+/* ── Totales: mismas proporciones que flujo; los montos no se cortan ───── */
+.metrica{flex:1 1 auto}
+.metrica .valor{white-space:nowrap}
+/* Si un rótulo ocupa dos líneas, los valores siguen alineados. */
+.metrica .valor{margin-top:auto}
+
+/* ── Antigüedad del pago: tres tarjetas, el color dice el grupo ────────── */
+.antiguedad{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:16px}
+.ant-card{display:flex; align-items:flex-start; justify-content:space-between; gap:12px; padding:12px 16px; border-radius:12px; border-top:2px solid; background:var(--blanco)}
+.ant-txt{display:flex; flex-direction:column; min-width:0}
+.ant-card h3{margin:0; font-size:16px; line-height:24px; font-weight:700; color:var(--tinta)}
+.ant-valor{margin:0; font-size:24px; line-height:32px; font-weight:700}
+.ant-regla{margin:0; font-size:14px; line-height:20px; color:#4c4c4c}
+.ant-icono{flex:0 0 auto; display:flex}
+.ant-card[data-tono="plazo"]{border-top-color:#33691e}
+.ant-card[data-tono="plazo"] .ant-valor{color:#33691e}
+.ant-card[data-tono="temprana"]{border-top-color:#ffb300}
+.ant-card[data-tono="temprana"] .ant-valor{color:#553300}
+.ant-card[data-tono="avanzada"]{border-top-color:#991b1b}
+.ant-card[data-tono="avanzada"] .ant-valor{color:#991b1b}
+
+/* ── Tabla: el panel de periodos no se recorta dentro de la tarjeta ────── */
+#tabla-card{overflow:visible}
+#tabla-card .tabla-scroll{border-radius:0 0 8px 8px}
+.tabla-barra{padding:24px 24px 16px}
+
+/* ── Filtros rápidos a la izquierda; Ver filtros y Exportar a la derecha ── */
+.filtros-fila{display:flex; align-items:flex-end; justify-content:space-between; gap:16px; flex-wrap:wrap; padding:0 24px 24px}
+.filtros-rapidos{display:flex; align-items:flex-end; gap:16px; flex-wrap:wrap}
+.filtros-rapidos .campo{width:240px}
+.buscar{position:relative; display:flex}
+.buscar input[type="text"]{padding-right:52px}
+.buscar .lupa-btn{position:absolute; top:5px; right:5px; width:40px; height:40px; border-radius:6px; display:flex; align-items:center; justify-content:center; color:var(--gris-3)}
+.buscar .lupa-btn:hover{background:var(--verde-claro); color:var(--verde)}
+
+/* Lleno: borde gris y texto oscuro, sin el lila de los campos del modal. */
+.filtros-rapidos .campo input[data-lleno="1"],
+.filtros-rapidos .combo[data-lleno="1"] .combo-trigger{border-color:#bcc2c6; color:var(--tinta-2); background:var(--blanco)}
+/* «Todos» es un valor, no un texto de ayuda. */
+.filtros-rapidos .combo-trigger{color:var(--tinta)}
+.filtros-rapidos .combo[data-abierto="1"] .combo-trigger{border-color:#5143d5}
+
+/* ── Periodo de remuneración: lista con checks y pie Limpiar / Filtrar ─── */
+.panel-meses{border-radius:0; border-color:var(--linea-input); box-shadow:var(--sombra-menu); min-width:240px; max-height:none; overflow:visible}
+.lista-meses{margin:0; padding:0; list-style:none; max-height:257px; overflow-y:auto; scrollbar-width:thin; scrollbar-color:#bcc2c6 transparent}
+.lista-meses:focus{outline:none}
+.lista-meses::-webkit-scrollbar{width:6px}
+.lista-meses::-webkit-scrollbar-thumb{background:#bcc2c6; border-radius:3px}
+.panel-meses .lista-meses li{display:flex; align-items:center; gap:12px; min-height:57px; padding:16px; font-size:16px; line-height:24px; color:#000; border-bottom:1px solid var(--linea)}
+.panel-meses .lista-meses li[aria-selected="true"]{font-weight:400; background:none; color:#000}
+.panel-meses .lista-meses li:hover, .panel-meses .lista-meses li[data-activo="1"]{background:var(--menu-hover); color:var(--menu-hover-txt)}
+.check{position:relative; width:20px; height:20px; border:2px solid #a6aeb3; border-radius:4px; flex:0 0 auto}
+.check svg{position:absolute; inset:-2px; display:none}
+[aria-selected="true"] > .check{border-color:transparent}
+[aria-selected="true"] > .check svg{display:block}
+.pie-meses{display:flex; gap:12px; padding:12px 16px; border-top:1px solid var(--linea)}
+.pie-meses .btn{flex:1 1 0; padding:0}
+
+/* ── Modales de mensaje: la parte destacada del texto va en tinta ──────── */
+.error-cuerpo .destaca{color:var(--tinta)}
+
+/* ── Reemplazar archivo y aviso de archivo ya cargado: ícono de alerta ámbar */
+.modal-confirmar .error-icono, .modal-aviso .error-icono{background:#ffedc7; color:#553300}
+/* Campos con errores: la tabla va en el mismo modal, que se ensancha. Sin
+   pie: la ✕ de los modales de consulta cierra. Tabla compacta, como la de
+   inconsistencias de flujo. */
+.modal-error .modal-cerrar{display:none}
+.modal-error.con-registros{width:800px}
+.modal-error.con-registros{display:flex; flex-direction:column; overflow:hidden}
+.modal-error.con-registros .error-cuerpo{position:relative; flex:none; border-bottom:0}
+.modal-error.con-registros .error-registros{flex:1 1 auto; min-height:0; overflow-y:auto}
+.modal-error.con-registros .modal-cerrar{display:flex}
+.modal-error.con-registros .error-pie{display:none}
+.error-registros{padding:16px 32px 28px}
+.error-registros .tabla-m thead th{height:56px; padding:8px 16px}
+/* Valor y subtexto (48) más la línea caben en las filas de 64 de Figma. */
+.error-registros .tabla-m tbody td{height:64px; padding:7px 16px 8px; white-space:nowrap}
+.error-registros .tabla-m .paginador{padding:23px 24px 24px}
+/* Reemplazar: como el handoff, las acciones se ajustan al texto y van al centro. */
+.modal-confirmar .error-pie{gap:12px}
+.modal-confirmar .error-pie .btn{flex:1 1 0; width:auto; padding:0}
+
+/* ── Historial de carga: pestaña con una fila por archivo, el más nuevo primero */
+.historial-barra{flex-direction:column; align-items:flex-start; gap:8px}
+.historial-barra p{margin:0; font-size:16px; line-height:24px; color:var(--tinta-2)}
+#tabla-historial{width:100%; min-width:880px}
+#tabla-historial th:nth-child(1){width:25%}
+#tabla-historial th:nth-child(2){width:22%}
+#tabla-historial th:nth-child(3), #tabla-historial th:nth-child(4){width:18%}
+#tabla-historial th:nth-child(5){width:17%}
+#tabla-historial thead th:first-child, #tabla-historial tbody td:first-child{padding-left:24px}
+#tabla-historial tbody tr:last-child td{border-bottom:0}
+/* Descargar: Boton M secundario con ícono, 140 de ancho como en el handoff. */
+.hist-descargar{width:140px; height:40px; padding:0}
+
+@media (max-width:1439px){
+  .filtros-rapidos .campo{width:220px}
+}
+@media (max-width:820px){
+  .antiguedad{grid-template-columns:1fr}
+  .filtros-fila{padding:0 16px 16px}
+  .filtros-rapidos, .filtros-rapidos .campo{width:100%}
+  .filtros-fila .tabla-acciones{width:100%; flex-wrap:wrap}
+}
+
+/* ── Ver detalle: franja fija con quién (afiliado o pagador), la deuda y el
+   periodo; debajo, la lista tipo / dato con scroll (alto 480, como Figma). ── */
+#c-contenido:not([hidden]){display:flex; flex-direction:column; gap:24px}
+/* Quién va como en flujo («Nombre · RUT» en una línea) y toma el ancho que
+   sobra; deuda y periodo se ajustan a su contenido. */
+#c-ctx > div.crece{flex:1 1 auto; min-width:0}
+.lista-detalle{margin:0; max-height:480px; overflow-y:auto; border-top:1px solid var(--linea)}
+.fila-detalle{display:grid; grid-template-columns:280px minmax(0, 1fr); gap:24px; padding:12px 0; border-bottom:1px solid var(--linea)}
+.fila-detalle dt{font-size:14px; line-height:24px; color:var(--modal-txt)}
+.fila-detalle dd{margin:0; font-size:16px; line-height:24px; color:var(--tinta); font-variant-numeric:tabular-nums}
