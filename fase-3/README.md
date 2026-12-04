@@ -56,7 +56,7 @@ Qué observar:
 | Asignación con cartera pendiente | Al generar, queda cartera pendiente de asignación. Los indicadores muestran su tramo en la dona y su fila; «Monto total asignado» no la incluye, porque no quedó asignada. La fila de la cartera pendiente va al final de la tabla, antes de «Total», con «—» en Ejecutivo y el tag «Pendiente» en Cartera, y se ve pero no se suma: «Total» suma solo a los ejecutivos. **Tipo de cartera** agrega la opción «Pendiente». |
 | Campos con errores | Presionar **Cargar ejecutivos** y elegir cualquier Excel: no se carga ningún registro y un modal lista cada campo con su fila y su ejecutivo. |
 | Error del sistema | Presionar **Cargar ejecutivos** y elegir cualquier Excel: modal con **Entendido** y la vista vuelve a «Sin ejecutivos». |
-| Archivo excede el peso | Presionar **Cargar ejecutivos** y elegir cualquier Excel: el modal aparece al elegirlo, sin pasar por la carga. El máximo de 4 MB es referencial: lo define el equipo de desarrollo. |
+| Archivo excede el peso | Presionar **Cargar ejecutivos** y elegir cualquier Excel: el modal aparece al elegirlo, sin pasar por la carga. |
 | Error al generar: te quedas en la vista | Con la nómina cargada, presionar **Generar asignación** y confirmar: la generación falla, un modal lo avisa y al cerrarlo la vista vuelve a la nómina cargada, para intentar de nuevo. |
 | Error al generar: sales y vuelves | Abre como lo encuentra quien vuelve después de la falla: un aviso de error sobre la nómina cargada, que se va al presionar **Generar asignación**. |
 | Filtros sin resultados | La búsqueda de un ejecutivo que no está en la asignación: la tabla muestra «Sin resultados» con el chip de la búsqueda. **Limpiar filtros** vuelve a la tabla completa. |
