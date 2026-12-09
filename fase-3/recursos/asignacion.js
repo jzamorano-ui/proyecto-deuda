@@ -411,7 +411,8 @@ window.CREAR_ASIGNACION = function(api){
     indicadores(op);
     if (buscarDemo) { filtro.q = buscarDemo; buscarDemo = ""; }
     $("asig-q").value = filtro.q; $("asig-q").setAttribute("data-lleno", filtro.q ? "1" : "0");
-    opcionPendiente(!!pendienteDe(op));
+    /* La opción «Pendiente» va siempre (Javi, 09-12); la fila, solo si la pendiente es mayor que $0. */
+    opcionPendiente(true);
     combo(filtro.tipo);
     $("asig-porpag").value = String(porPagina);
     cabecera();
