@@ -53,7 +53,7 @@ Qué observar:
 | Caso | Qué observar |
 |---|---|
 | Asignación: sales y vuelves | Abre como lo encuentra quien salió mientras se generaba, o como lo ve otra persona: la asignación se está generando y, al terminar, la vista muestra sola la asignación generada. |
-| Asignación con cartera pendiente | Al generar, queda cartera pendiente de asignación. Los indicadores muestran su tramo en la dona y su fila; «Monto total asignado» no la incluye, porque no quedó asignada. La fila de la cartera pendiente va al final de la tabla, antes de «Total», con «—» en Ejecutivo y el tag «Pendiente» en Cartera, y se ve pero no se suma: «Total» suma solo a los ejecutivos. **Tipo de cartera** agrega la opción «Pendiente». |
+| Asignación con cartera pendiente | Al generar, queda cartera pendiente de asignación. Los indicadores muestran su tramo en la dona y su fila; «Monto total asignado» no la incluye, porque no quedó asignada. La fila de la cartera pendiente va al final de la tabla, antes de «Total», con «—» en Ejecutivo y el tag «Pendiente» en Cartera, y se ve pero no se suma: «Total» suma solo a los ejecutivos. **Tipo de cartera** tiene siempre la opción «Pendiente». |
 | Campos con errores | Presionar **Cargar ejecutivos** y elegir cualquier Excel: no se carga ningún registro y un modal lista cada campo con su fila y su ejecutivo. |
 | Error del sistema | Presionar **Cargar ejecutivos** y elegir cualquier Excel: modal con **Entendido** y la vista vuelve a «Sin ejecutivos». |
 | Archivo excede el peso | Presionar **Cargar ejecutivos** y elegir cualquier Excel: el modal aparece al elegirlo, sin pasar por la carga. |
